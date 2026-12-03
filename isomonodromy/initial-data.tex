@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Initial data for the non-Fuchsian isomonodromy experiment},
+  pdfauthor={Yeuk Hay Joshua Lam}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dA}{\,dA}
+\newcommand{\ctrl}{\mathrm{ctrl}}
+\newcommand{\Prym}{\operatorname{Prym}}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries Initial data for the non-Fuchsian isomonodromy experiment\par}
+  \smallskip
+  Yeuk Hay Joshua Lam
+\end{center}
+
+In \S6.3 of \emph{Invariant subvarieties, reflection groups, and non-abelian
+Hodge theory}, we start with a Higgs bundle on a three-pointed elliptic
+curve $x$ in the flex locus. To specify this Higgs bundle, it suffices to
+choose a quadratic differential $q_0$ in the flex pencil $W_x$ and a point
+$b_0$ of the abelian surface $B_{X_{q_0}}$ in the Prym of the square root
+cover $X_{q_0}\to A$. Our starting point is then
+$a_x=\sigma_x(q_0)+b_0$, where $\sigma_x$ denotes the Hitchin section.
+We give these choices explicitly for the two curves used in the experiment.
+
+\paragraph{The marked elliptic curves.}
+Write $A=\C/(\mathbb Z+\tau\mathbb Z)$. The two points $x_A,x_B$ of the
+flex locus have parameters
+\[
+  (\tau_A,s_A)=(0.23+1.08i,\,5+2i),\qquad
+  (\tau_B,s_B)=(0.07+0.94i,\,-4+3i).
+\]
+We first work in the Weierstrass coordinates
+$X=\wp_\tau(z)$, $Y=\wp_\tau'(z)$, so that $Y^2=4X^3-g_2X-g_3$. Put
+\[
+  k=\sqrt{12s},\qquad t=\sqrt{g_2s+3g_3+g_2^2/(12s)},
+\]
+using the principal square roots. The line $Y=-kX-t+g_2/k$ meets $A$ in
+three points $R_1,R_2,R_3$, which we order by decreasing $|X(R_i)|$.
+The marked points are $P_i=[-2]R_i$. To fix the equation of the line
+through the $P_i$, write $v_i=(X(P_i),Y(P_i),1)$ and put
+\[
+  d=\frac{v_1\times v_2}{\|v_1\times v_2\|_2},\qquad
+  \ell(X,Y)=d_1X+d_2Y+d_3.
+\]
+Here the cross product is complex bilinear and the norm is Hermitian.
+Consider the three functions
+\[
+  \psi_1=\frac{X-s}{\ell(X,Y)},\qquad
+  \psi_2=\frac{Y-t}{\ell(X,Y)},\qquad
+  \psi_3=\frac{-kX+Y+t+g_2/k}{\ell(X,Y)}.
+\]
+Then $\psi_1(dz)^2,\psi_2(dz)^2$ span $W_x$, and $\psi_3(dz)^2$ spans
+the conormal line to the flex locus at $x$. When we translate $P_1$ to the
+origin, we translate the functions $\psi_j$ by the same change of coordinate.
+
+\paragraph{The initial differential.}
+We use the flat metric $|dz|^2$ on $A$ and write $dA$ for its area form.
+Let $r_i(z)$ be the distance from $z$ to $P_i$, and $d_i$ the distance
+from $P_i$ to the nearest other marked point. Our cutoff near the poles is
+\[
+  \chi(z)=\prod_{i=1}^3 H\!\left(\frac{r_i(z)-0.08d_i}{0.12d_i}\right),
+  \qquad
+  H(u)=\begin{cases}
+    0 & u\leq 0,\\
+    10u^3-15u^4+6u^5 & 0<u<1,\\
+    1 & u\geq 1.
+  \end{cases}
+\]
+Write $n_j^2=\int_A\chi|\psi_j|^2\dA$ with $n_j>0$. We take
+\[
+  q_0=\varphi_0(dz)^2,\qquad
+  \varphi_0=\frac14\left(\frac{\psi_1}{n_1}
+    +\left(\frac25+\frac{3}{10}i\right)\frac{\psi_2}{n_2}\right).
+\]
+At both sources we checked numerically that $q_0$ has three simple zeroes
+and three simple poles.
+
+\newpage
+\paragraph{The point in the Hitchin fiber.}
+Write $\phi:X_{q_0}\to A$ for the square root cover and
+$\omega_{q_0}=\lambda\,\phi^*dz$ for its tautological differential, so
+that $\lambda^2=\phi^*\varphi_0$. Given a function $f$ vanishing near the
+marked points, let $b(f)$ denote the holomorphic line bundle on $X_{q_0}$
+whose underlying smooth line bundle is trivial, with Dolbeault operator
+\[
+  \bar\partial_{b(f)}=\bar\partial+(f\circ\phi)\lambda\,\phi^*d\bar z.
+\]
+The form we have added is odd under the involution of $X_{q_0}/A$, so
+$b(f)$ lies in $\Prym(X_{q_0}/A)$. We want $b_0$ to lie in the abelian
+surface $B_{X_{q_0}}$ inside this Prym. For this it suffices to choose $f$
+so that its pairing with the elliptic direction vanishes, i.e.\
+$\int_A f\psi_3\dA=0$. This explains the choice of $c$ in the formula
+\[
+  f_*=\chi\bigl(\overline{\psi_1}-c\,\overline{\psi_3}\bigr),\qquad
+  c=\frac{\int_A\chi\psi_3\overline{\psi_1}\dA}
+          {\int_A\chi|\psi_3|^2\dA}.
+\]
+We normalize $f_*$ and take a perturbation of amplitude $1/25$. Explicitly,
+\[
+  \kappa=\left(2\int_A|\varphi_0|\,|f_*|^2\dA\right)^{-1/2},\qquad
+  f_0=\frac{\kappa}{25}f_*,\qquad b_0=b(f_0).
+\]
+
+\paragraph{The transverse control.}
+At each source we keep $q_0$ and change the spectral line bundle by adding
+a component in the elliptic direction. More precisely, we put
+\[
+  f_0^{\ctrl}=f_0+
+    \frac{7\kappa}{500}\frac{n_1}{n_3}\,\chi\,\overline{\psi_3},\qquad
+  a_x^{\ctrl}=\sigma_x(q_0)+b(f_0^{\ctrl}).
+\]
+We use the same $n_j,c,\kappa$ as above. Since
+$\int_A\chi|\psi_3|^2\dA=n_3^2$, we find
+\[
+  \int_A f_0\psi_3\dA=0,\qquad
+  \int_A f_0^{\ctrl}\psi_3\dA=\frac{7\kappa}{500}\,n_1n_3\ne 0.
+\]
+Thus the control lies in the same Hitchin fiber, and its lifted elliptic
+norm coordinate is nonzero.
+
+\paragraph{Values used in the experiment.}
+We computed the integrals defining $n_j,c,\kappa$ once at each source,
+and used the resulting values for all four nearby targets and at every
+stage of mesh refinement. The integration used a mesh with $N=96$, cusp
+cutoff $10^{-4}$, and Gaussian quadrature of order six. Each radial ring
+had $64$ points, and the ratio of successive radii was $1.18$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & $x_A$ & $x_B$\\ \midrule
+$n_1$ & $33.29835857253782$ & $15.969928732660108$\\
+$n_2$ & $205.46467602151353$ & $115.22256290263438$\\
+$n_3$ & $188.15367376059984$ & $117.3282916642995$\\
+$\operatorname{Re}(c)$ & $0.15262253780236096$ & $-0.037876332240084166$\\
+$\operatorname{Im}(c)$ & $-0.020087992328292163$ & $0.08163445181497289$\\
+$\kappa$ & $0.05213465863441638$ & $0.10502492948724684$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With these numerical values, the pairing $\int_A f_0\psi_3\dA$ vanishes
+up to the error in the numerical integration. The coefficients are also
+recorded in \texttt{isomonodromy/original/inputs/} in the repository.
+\end{document}
